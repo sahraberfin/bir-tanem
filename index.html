@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bir Tanem</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+
+    height:100vh;
+    overflow:hidden;
+
+    background:#b9e6ff;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    color:white;
+}
+
+/* FOTOĞRAF */
+
+.background{
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    background:
+    linear-gradient(rgba(185,230,255,0.45),
+    rgba(185,230,255,0.45)),
+    url("foto.jpg");
+
+    background-size:cover;
+    background-position:center;
+
+    z-index:-2;
+}
+
+/* KALPLER */
+
+.heart{
+
+    position:absolute;
+
+    color:#8B0000;
+
+    animation:float 7s linear infinite;
+
+    opacity:0.8;
+}
+
+/* KUTU */
+
+.container{
+
+    background:rgba(255,255,255,0.15);
+
+    padding:40px;
+
+    border-radius:30px;
+
+    backdrop-filter:blur(10px);
+
+    width:80%;
+    max-width:700px;
+}
+
+h1{
+
+    font-size:65px;
+
+    margin-bottom:20px;
+
+    text-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+
+.days{
+
+    font-size:30px;
+
+    margin-bottom:25px;
+}
+
+.message{
+
+    font-size:28px;
+
+    line-height:1.5;
+
+    min-height:120px;
+}
+
+button{
+
+    margin-top:30px;
+
+    padding:15px 40px;
+
+    border:none;
+
+    border-radius:40px;
+
+    background:#8B0000;
+
+    color:white;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+button:hover{
+
+    transform:scale(1.08);
+}
+
+/* ANİMASYON */
+
+@keyframes float{
+
+    0%{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+
+    10%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-100vh);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+
+    <h1>Bir Tanem ❤️</h1>
+
+    <div class="days" id="days"></div>
+
+    <div class="message" id="message">
+
+        Sana küçük bir sürpriz hazırladım...
+
+    </div>
+
+    <button onclick="startLove()">
+
+        Tıkla
+
+    </button>
+
+</div>
+
+<!-- MÜZİK -->
+
+<audio id="music" loop>
+
+    <source src="music.mp3" type="audio/mp3">
+
+</audio>
+
+<script>
+
+/* TANIŞMA TARİHİ */
+
+const startDate = new Date("2024-03-06");
+
+const today = new Date();
+
+const diff = today - startDate;
+
+const days = Math.floor(diff / (1000*60*60*24));
+
+document.getElementById("days").innerText =
+days + " gündür birlikteyiz ❤️";
+
+/* YAZILAR */
+
+const messages = [
+
+"İyi ki hayatımdasın bir tanem.",
+
+"6 Mart 2024 hayatımın en güzel günlerinden biriydi.",
+
+"Seninle her şey daha huzurlu.",
+
+"Gülüşünü görmek günümü güzelleştiriyor.",
+
+"Sen benim en güzel rastlantımsın.",
+
+"Seni çok seviyorum ❤️"
+
+];
+
+let index = 0;
+
+function startLove(){
+
+    document.getElementById("music").play();
+
+    createHearts();
+
+    setInterval(() => {
+
+        index++;
+
+        if(index >= messages.length){
+
+            index = 0;
+        }
+
+        document.getElementById("message").innerText =
+        messages[index];
+
+    }, 4000);
+}
+
+/* KALP OLUŞTURMA */
+
+function createHearts(){
+
+    setInterval(() => {
+
+        const heart = document.createElement("div");
+
+        heart.classList.add("heart");
+
+        heart.innerHTML = "❤️";
+
+        heart.style.left =
+        Math.random() * 100 + "vw";
+
+        heart.style.fontSize =
+        (Math.random()*30 + 20) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+
+            heart.remove();
+
+        },7000);
+
+    },300);
+}
+
+</script>
+
+</body>
+</html>
